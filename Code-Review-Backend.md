@@ -36,6 +36,7 @@ URL_DB = "stringformat"
 ```
 
 # Other
+* Each new endpoint shall be properly documented on swagger
 * No console.log()
 * No commented code unless it is marked as pending
 ```
