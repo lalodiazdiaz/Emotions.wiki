@@ -74,6 +74,66 @@ src
 |- utils
 ```
 
+# React 
+* No components declared inside components
+```
+# INCORRECT
+const ComponentOne = () => {
+  const ComponentTwo = () => <div>...</div>
+  return (
+    <div>
+      ...
+      <ComponentTwo />
+      ...
+    </div>
+  );
+}
+
+# CORRECT
+import ComponentTwo from './ComponentTwo';
+
+const ComponentOne = () => {
+  return (
+    <div>
+      ...
+      <ComponentTwo />
+      ...
+    </div>
+  );
+}
+```
+* No children following the closing tag or the opening tag
+```
+# INCORRECT
+<button type="button">text
+</button>
+
+<button type="button">
+text</button>
+
+<button 
+  className="..."
+  onClick={...}
+  type="button"
+>text
+</button>
+
+# CORRECT
+<button type="button">text</button>
+
+<button type="button">
+  text
+</button>
+
+<button 
+  className="..."
+  onClick={...}
+  type="button"
+>
+  text
+</button
+```
+
 # Other
 * No console.log()
 * No commented code unless it is marked as pending
